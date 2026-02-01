@@ -15,7 +15,7 @@ $donations = getQueryResult("
 ", [$user_id]);
 
 $totalDonated = getQueryRow("SELECT SUM(amount) as total FROM donations WHERE user_id = ?", [$user_id]);
-$totalAllocated = getQueryRow("SELECT SUM(amount) as total FROM donation_usage du INNER JOIN donations d ON d.id = du.donation_id WHERE d.user_id = ?", [$user_id]);
+$totalAllocated = getQueryRow("SELECT SUM(du.amount) as total FROM donation_usage du INNER JOIN donations d ON d.id = du.donation_id WHERE d.user_id = ?", [$user_id]);
 ?>
 <!DOCTYPE html>
 <html lang="en">
